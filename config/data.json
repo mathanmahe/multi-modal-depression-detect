@@ -1,0 +1,170 @@
+{
+    "length": {
+        "train": 104,
+        "dev": 60,
+        "test": 54
+    },
+    "data_path_700": {
+        "label_metadata": "/media/zzh/Ziheng-700G/Dataset/BD dataset/",
+        "LLD": {
+            "MFCC": "/media/zzh/Ziheng-700G/Dataset/BD dataset/LLDs_audio_opensmile/LLDs_audio_opensmile_MFCCs/",
+            "eGeMAPS": "/media/zzh/Ziheng-700G/Dataset/BD dataset/LLDs_audio_opensmile/LLDs_audio_eGeMAPS/",
+            "openFace": "/media/zzh/Ziheng-700G/Dataset/BD dataset/LLDs_video_openface/LLDs_video_openFace/"
+        },
+        "baseline": {
+            "audio": {
+                "BoAW": "/media/zzh/Ziheng-700G/Dataset/BD dataset/baseline_features/features_audio_BoAW_A20_C1000/",
+                "eGeMAPS": "/media/zzh/Ziheng-700G/Dataset/BD dataset/baseline_features/features_audio_eGeMAPS_turns/"
+            },
+            "video": {
+                "BoVW": "/media/zzh/Ziheng-700G/Dataset/BD dataset/baseline_features/features_video_BoVW_A20_C1000/"
+            }
+        },
+        "recordings": "/media/zzh/Ziheng-700G/Dataset/BD dataset/recordings/recordings_video/",
+        "audio": "/media/zzh/Ziheng-700G/Dataset/BD dataset/recordings/recordings_audio/",
+        "audio_gcs": "gs://zz362/bipolar_disorder/"
+    },
+    "data_path_local": {
+        "label_metadata": "./dataset/",
+        "baseline": {
+            "MFCC": "./dataset/baseline_features/LLDs_audio_opensmile_MFCCs_turns/",
+            "eGeMAPS": "./dataset/baseline_features/features_audio_eGeMAPS_turns/",
+            "Deep": "./dataset/baseline_features/LLDs_audio_DeepSpectrum_turns/",
+            "BoAW": "./dataset/baseline_features/features_audio_BoAW_A20_C1000/",
+            "AU": "./dataset/baseline_features/LLDs_video_openFace_AUs/",
+            "BoVW": "./dataset/baseline_features/features_video_BoVW_A20_C1000/"
+        }
+    },
+    "result_single": "./results/single_modality/",
+    "result_multi": "./results/multi_modality/",
+    "result_baseline": "./results/baseline",
+    "keepinstance": 5,
+    "baseline_MATLAB": {
+        "AU": {
+            "train_data": "./dataset/features_MATLAB/AU_featall_1.csv",
+            "train_label": "./dataset/features_MATLAB/AU_labels_1.csv",
+            "dev_data": "./dataset/features_MATLAB/AU_featall_2.csv",
+            "dev_label": "./dataset/features_MATLAB/AU_labels_2.csv"
+        },
+        "BoAW": {
+            "train_data": "./dataset/features_MATLAB/BoAW_featall_1.csv",
+            "train_label": "./dataset/features_MATLAB/BoAW_labels_1.csv",
+            "train_inst": "./dataset/features_MATLAB/BoAW_instance_1.csv",
+            "dev_data": "./dataset/features_MATLAB/BoAW_featall_2.csv",
+            "dev_label": "./dataset/features_MATLAB/BoAW_labels_2.csv",
+            "dev_inst": "./dataset/features_MATLAB/BoAW_instance_2.csv"
+        },
+        "BoVW": {
+            "train_data": "./dataset/features_MATLAB/BoVW_featall_1.csv",
+            "train_label": "./dataset/features_MATLAB/BoVW_labels_1.csv",
+            "train_inst": "./dataset/features_MATLAB/BoVW_instance_1.csv",
+            "dev_data": "./dataset/features_MATLAB/BoVW_featall_2.csv",
+            "dev_label": "./dataset/features_MATLAB/BoVW_labels_2.csv",
+            "dev_inst": "./dataset/features_MATLAB/BoVW_instance_2.csv"
+        },
+        "Deep": {
+            "train_data": "./dataset/features_MATLAB/Deep_featall_1.csv",
+            "train_label": "./dataset/features_MATLAB/Deep_labels_1.csv",
+            "train_inst": "./dataset/features_MATLAB/Deep_instance_1.csv",
+            "dev_data": "./dataset/features_MATLAB/Deep_featall_2.csv",
+            "dev_label": "./dataset/features_MATLAB/Deep_labels_2.csv",
+            "dev_inst": "./dataset/features_MATLAB/Deep_instance_2.csv"
+        },
+        "eGeMAPS": {
+            "train_data": "./dataset/features_MATLAB/eGeMAPS_featall_1.csv",
+            "train_label": "./dataset/features_MATLAB/eGeMAPS_labels_1.csv",
+            "train_inst": "./dataset/features_MATLAB/eGeMAPS_instance_1.csv",
+            "dev_data": "./dataset/features_MATLAB/eGeMAPS_featall_2.csv",
+            "dev_label": "./dataset/features_MATLAB/eGeMAPS_labels_2.csv",
+            "dev_inst": "./dataset/features_MATLAB/eGeMAPS_instance_2.csv"
+        },
+        "MFCC": {
+            "train_data": "./dataset/features_MATLAB/MFCC_featall_1.csv",
+            "train_label": "./dataset/features_MATLAB/MFCC_labels_1.csv",
+            "train_inst": "./dataset/features_MATLAB/MFCC_instance_1.csv",
+            "dev_data": "./dataset/features_MATLAB/MFCC_featall_2.csv",
+            "dev_label": "./dataset/features_MATLAB/MFCC_labels_2.csv",
+            "dev_inst": "./dataset/features_MATLAB/MFCC_instance_2.csv"
+        }
+    },
+    "baseline_preproc": {
+        "MFCC": {
+            "train_data": "./dataset/baseline_features_proc/MFCC_train_1.csv",
+            "train_label": "./dataset/baseline_features_proc/MFCC_label_1.csv",
+            "train_inst": "./dataset/baseline_features_proc/MFCC_inst_1.csv",
+            "dev_data": "./dataset/baseline_features_proc/MFCC_train_2.csv",
+            "dev_label": "./dataset/baseline_features_proc/MFCC_label_2.csv",
+            "dev_inst": "./dataset/baseline_features_proc/MFCC_inst_2.csv"
+        },
+        "eGeMAPS": {
+            "train_data": "./dataset/baseline_features_proc/eGeMAPS_train_1.csv",
+            "train_label": "./dataset/baseline_features_proc/eGeMAPS_label_1.csv",
+            "train_inst": "./dataset/baseline_features_proc/eGeMAPS_inst_1.csv",
+            "dev_data": "./dataset/baseline_features_proc/eGeMAPS_train_2.csv",
+            "dev_label": "./dataset/baseline_features_proc/eGeMAPS_label_2.csv",
+            "dev_inst": "./dataset/baseline_features_proc/eGeMAPS_inst_2.csv"
+        },
+        "Deep": {
+            "train_data": "./dataset/baseline_features_proc/Deep_train_1.csv",
+            "train_label": "./dataset/baseline_features_proc/Deep_label_1.csv",
+            "train_inst": "./dataset/baseline_features_proc/Deep_inst_1.csv",
+            "dev_data": "./dataset/baseline_features_proc/Deep_train_2.csv",
+            "dev_label": "./dataset/baseline_features_proc/Deep_label_2.csv",
+            "dev_inst": "./dataset/baseline_features_proc/Deep_inst_2.csv"
+        },
+        "AU_landmarks": "./dataset/baseline_features_proc/AU_landmarks",
+        "MFCC_aligned": "./dataset/baseline_features_proc/MFCC_aligned",
+        "eGeMAPS_aligned": "./dataset/baseline_features_proc/eGeMAPS_aligned",
+        "BoAW": {
+            "train_data": "./dataset/baseline_features_proc/BoAW_train_1.csv",
+            "train_label": "./dataset/baseline_features_proc/BoAW_label_1.csv",
+            "train_inst": "./dataset/baseline_features_proc/BoAW_inst_1.csv",
+            "dev_data": "./dataset/baseline_features_proc/BoAW_train_2.csv",
+            "dev_label": "./dataset/baseline_features_proc/BoAW_label_2.csv",
+            "dev_inst": "./dataset/baseline_features_proc/BoAW_inst_2.csv",
+            "test_data": "./dataset/baseline_features_proc/BoAW_train_3.csv"
+        },
+        "BoVW": {
+            "train_data": "./dataset/baseline_features_proc/BoVW_train_1.csv",
+            "train_label": "./dataset/baseline_features_proc/BoVW_label_1.csv",
+            "train_inst": "./dataset/baseline_features_proc/BoVW_inst_1.csv",
+            "dev_data": "./dataset/baseline_features_proc/BoVW_train_2.csv",
+            "dev_label": "./dataset/baseline_features_proc/BoVW_label_2.csv",
+            "dev_inst": "./dataset/baseline_features_proc/BoVW_inst_2.csv",
+            "test_data": "./dataset/baseline_features_proc/BoVW_train_3.csv"
+        },
+        "aligned_AV": {
+            "train_data_A": "./dataset/baseline_features_proc/aligned_A_data_1.csv",
+            "dev_data_A": "./dataset/baseline_features_proc/aligned_A_data_2.csv",
+            "test_data_A": "./dataset/baseline_features_proc/aligned_A_data_3.csv",
+            "train_data_V": "./dataset/baseline_features_proc/aligned_V_data_1.csv",
+            "dev_data_V": "./dataset/baseline_features_proc/aligned_V_data_2.csv",
+            "test_data_V": "./dataset/baseline_features_proc/aligned_V_data_3.csv",
+            "train_label": "./dataset/baseline_features_proc/aligned_label_1.csv",
+            "train_inst": "./dataset/baseline_features_proc/aligned_inst_1.csv",
+            "dev_label": "./dataset/baseline_features_proc/aligned_label_2.csv",
+            "dev_inst": "./dataset/baseline_features_proc/aligned_inst_2.csv"
+        },
+        "aligned_EAV": {
+            "train_data_A": "./dataset/baseline_features_proc/aligned_EA_data_1.csv",
+            "dev_data_A": "./dataset/baseline_features_proc/aligned_EA_data_2.csv",
+            "test_data_A": "./dataset/baseline_features_proc/aligned_EA_data_3.csv",
+            "train_data_V": "./dataset/baseline_features_proc/aligned_V_data_1.csv",
+            "dev_data_V": "./dataset/baseline_features_proc/aligned_V_data_2.csv",
+            "test_data_V": "./dataset/baseline_features_proc/aligned_V_data_3.csv",
+            "train_label": "./dataset/baseline_features_proc/aligned_label_1.csv",
+            "train_inst": "./dataset/baseline_features_proc/aligned_inst_1.csv",
+            "dev_label": "./dataset/baseline_features_proc/aligned_label_2.csv",
+            "dev_inst": "./dataset/baseline_features_proc/aligned_inst_2.csv"
+        }
+    },
+    "transcript": "./dataset/transcripts/",
+    "transcript_preproc": {
+        "all": "./dataset/transcripts/0_all.txt",
+        "train": "./dataset/transcripts/0_train.txt",
+        "dev": "./dataset/transcripts/0_dev.txt",
+        "test": "./dataset/transcripts/0_test.txt"
+    },
+    "turkish_corpus": "./dataset/turkish_corpus/trwiki-20190501-pages-articles-multistream.xml.bz2",
+    "turkish_corpus_proc": "./dataset/turkish_corpus/turkish_corpus.txt"
+}
