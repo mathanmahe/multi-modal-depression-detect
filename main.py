@@ -1,79 +1,121 @@
-import sys, getopt
+import torch
+torch.multiprocessing.set_sharing_strategy('file_system')
 
+import wandb
+import random
+import numpy as np
 
-def display_help():
-    print("--" * 20)
-    print("Several options to run")
-    print("--" * 20)
-    print("baseline system")
-    print("\tmain.py -b")
-    print("experiment system")
-    print("\tmain.py -x")
-    print("landmark visualization")
-    print("\tmain.py -v <partition>")
-    print("help list")
-    print("\tmain.py -h")
-    print("--" * 20)
+import lib.callbacks as callbacks
+from lib.loggers import WandbLogger
+from lib.arg_utils import define_args
 
+from lib import NotALightningTrainer
+from lib import nomenclature
+from lib.forge import VersionCommand
 
-def run_baseline_system():
-    from src.baseline import BaseLine
-    models = ['SVM', 'RF', 'RF_cv']
-    features = ['ALL', 'MFCC', 'eGeMAPS', 'BoAW', 'AU', 'BoVW']
-    print("--" * 20)
-    print("Available models:")
-    for idx, m in enumerate(models):
-        print(idx, m)
-    model_id = int(input("choose a model: "))
-    print("Available features:")
-    for idx, f in enumerate(features):
-        print(idx, f)
-    feature_id = int(input("choose a feature: "))
-    if feature_id != 0:
-        baseline = BaseLine(models[model_id], features[feature_id])
-        baseline.run()
-    else:
-        print("\nrunning baseline on all available features", features[1:])
-        for i in range(1, 6):
-            baseline = BaseLine(models[model_id], features[i])
-            baseline.run()
-            del baseline
+from utils import get_cosine_schedule_with_warmup
 
-def run_experiment_system():
-    from src.experiment import Experiment
-    exp = Experiment()
-    exp.run()
+VersionCommand().run()
 
+args = define_args()
 
-def main(argv):
+args.modalities = [modality for modality in args.modalities if modality.name in args.use_modalities]
+
+while True:
     try:
-        opts, _ = getopt.getopt(argv, "hbv:x", ["help", "baseline", "visualize", "experiment"])
-    except getopt.GetoptError as err:
-        print(err)
-        display_help()
-        sys.exit(2)
-    
-    for opt, arg in opts:
-        if opt in ('-h', '--help'):
-            display_help()
-        elif opt in ('-b', '--baseline'):
-            print("Baseline System")
-            print("--" * 20)
-            run_baseline_system()
-        elif opt in ('-x', '--experiment'):
-            print("Experiment System")
-            print("--" * 20)
-            run_experiment_system()
-        elif opt in ('-v', '--visualize'):
-            print("Visualize facial landmarks on videos")
-            print("--" * 20)
-            if arg == 'recon':
-                from src.utils.vis import visualize_reconstrcution
-                visualize_reconstrcution(no_frame=False)
-            else:
-                from src.utils.vis import visualize_landmarks
-                visualize_landmarks(arg, no_frame=False)
-    
+        wandb.init(project = 'perceiving-depression', group = args.group, entity = 'perceiving-depression')
+        break
+    except Exception as e:
+        print(f"Wandb failed to initialize (Reason: {e}), retrying ... ")
 
-if __name__ == "__main__":
-    main(sys.argv[1:])
+wandb.config.update(vars(args))
+
+if args.seed != -1:
+    torch.manual_seed(args.seed)
+    torch.cuda.manual_seed(args.seed)
+    np.random.seed(args.seed)
+    random.seed(args.seed)
+
+dataset = nomenclature.DATASETS[args.dataset](args = args)
+train_dataloader = nomenclature.DATASETS[args.dataset].train_dataloader(args)
+
+architecture = nomenclature.MODELS[args.model](args)
+model = nomenclature.TRAINERS[args.trainer](args, architecture)
+
+evaluators = [
+    nomenclature.EVALUATORS[evaluator_args.name](args, architecture, evaluator_args.args)
+    for evaluator_args in args.evaluators
+]
+
+wandb_logger = WandbLogger()
+
+checkpoint_callback_best = callbacks.ModelCheckpoint(
+    args = args,
+    name = ' 🔥 Best Checkpoint Overall 🔥',
+    monitor = args.model_checkpoint['monitor_quantity'],
+    dirpath = f'checkpoints/{args.group}:{args.name}/best/',
+    save_best_only = True,
+    direction = args.model_checkpoint['direction'],
+    filename=f'epoch={{epoch}}-{args.model_checkpoint["monitor_quantity"]}={{{args.model_checkpoint["monitor_quantity"]}:.4f}}',
+)
+
+checkpoint_callback_last = callbacks.ModelCheckpoint(
+    args = args,
+    name = '🛠️ Last Checkpoint 🛠️',
+    monitor = args.model_checkpoint['monitor_quantity'],
+    dirpath = f'checkpoints/{args.group}:{args.name}/last/',
+    save_best_only = False,
+    direction = args.model_checkpoint['direction'],
+    filename=f'epoch={{epoch}}-{args.model_checkpoint["monitor_quantity"]}={{{args.model_checkpoint["monitor_quantity"]}:.4f}}',
+)
+
+if args.scheduler == "cosine":
+    scheduler = get_cosine_schedule_with_warmup(
+        optimizer = model.configure_optimizers(lr = args.scheduler_args.max_lr ),
+        num_training_steps = args.epochs * len(train_dataloader),
+        num_warmup_steps = 0,
+        last_epoch = -1
+    )
+
+else:
+    raise NotImplementedError("Support only 'cosine' scheduler.")
+
+lr_callback = callbacks.LambdaCallback(
+    on_batch_end = lambda: scheduler.step()
+)
+
+lr_logger = callbacks.LambdaCallback(
+    on_batch_end = lambda: wandb_logger.log('lr', scheduler.get_last_lr()[0])
+)
+
+if args.debug:
+    print("[🐞DEBUG MODE🐞] Removing ModelCheckpoint ... ")
+    checkpoint_callback_best.actually_save = False
+    checkpoint_callback_last.actually_save = False
+else:
+    checkpoint_callback_best.actually_save = bool(args.save_model)
+    checkpoint_callback_last.actually_save = bool(args.save_model)
+
+    if not args.save_model:
+        print("[🐞🐞🐞🐞🐞🐞] REMOVING ModelCheckpoint TO SAVE SPACE ... ")
+        print("[🐞🐞🐞🐞🐞🐞] WHEN RUNNING FINAL EXPERIMENTS CHAGE save_model TO 1!!!!!!")
+
+callbacks = [
+    checkpoint_callback_best,
+    checkpoint_callback_last,
+    lr_callback,
+    lr_logger,
+]
+
+trainer = NotALightningTrainer(
+    args = args,
+    callbacks = callbacks,
+    logger=wandb_logger,
+)
+
+torch.backends.cudnn.benchmark = True
+trainer.fit(
+    model,
+    train_dataloader,
+    evaluators = evaluators
+)
