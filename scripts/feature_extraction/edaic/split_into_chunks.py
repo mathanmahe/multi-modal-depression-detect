@@ -1,4 +1,5 @@
 import os
+import argparse
 import sys
 import joblib
 import numpy as np
@@ -43,12 +44,12 @@ if __name__ == "__main__":
         )
 
     for no_idxs_folder in no_idxs_modalities:
-         no_idxs_folder_path = os.path.join(args.source_dir, no_idxs_folder)
-         no_idxs_videoIDs = tqdm(sorted(os.listdir(no_idxs_folder_path)), leave=False)
+        no_idxs_folder_path = os.path.join(args.source_dir, no_idxs_folder)
+        no_idxs_videoIDs = tqdm(sorted(os.listdir(no_idxs_folder_path)), leave=False)
 
-         for videoID in no_idxs_videoIDs:
-             dest_modality_dir = os.path.join(args.dest_dir, videoID.replace(".npz", ""), no_idxs_folder)
-             dest_path = dest_modality_dir + ".npz"
-             np.savez_compressed(dest_path, data=np.load(os.path.join(no_idxs_folder_path, videoID))["data"])
+        for videoID in no_idxs_videoIDs:
+            dest_modality_dir = os.path.join(args.dest_dir, videoID.replace(".npz", ""), no_idxs_folder)
+            dest_path = dest_modality_dir + ".npz"
+            np.savez_compressed(dest_path, data=np.load(os.path.join(no_idxs_folder_path, videoID))["data"])
 
 
