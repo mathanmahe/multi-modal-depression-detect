@@ -13,3 +13,11 @@ if __name__ == "__main__":
     for tar_file in tqdm(tar_files):
         tar_path = os.path.join(args.root_dir, tar_file)
         os.system(f"tar -xf {tar_path} -C {args.dest_dir}")
+
+    # Rename directories to remove "_P" from their names
+    for dir_name in os.listdir(args.dest_dir):
+        if dir_name.endswith("_P"):
+            old_dir_path = os.path.join(args.dest_dir, dir_name)
+            new_dir_name = dir_name.replace("_P", "")
+            new_dir_path = os.path.join(args.dest_dir, new_dir_name)
+            os.rename(old_dir_path, new_dir_path)

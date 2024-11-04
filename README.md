@@ -141,6 +141,8 @@ Once extracted, the modalities for D-Vlog should be similar to the following plo
 To train and evaluate the models and the results reported in the paper, you can run the following commands:
 
 ```
+pip install wandb easydict coral-pytorch einops scikit-learn torchinfo colorama
+
 cd experiments/
 bash run-exps.sh
 ```
