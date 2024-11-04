@@ -22,9 +22,9 @@ python ./scripts/feature_extraction/edaic/split_into_chunks.py --source-dir $NO_
 
 # cnn face features
 python ./scripts/feature_extraction/edaic/prepare_cnn_resnet.py --src-root ./data/E-DAIC/original_data/ --modality-id video_cnn_resnet --dest-root $NO_CHUNKED_DIR
-python ./scripts/feature_extraction/edaic/split_into_chunks.py --source-dir $NO_CHUNKED_DIR --modality-id video_cnn_resnet --no-idxs-id no_face_idxs --dest-dir ./data/E-DAIC/data/
+python ./scripts/feature_extraction/edaic/split_into_chunks.py --source-dir $NO_CHUNKED_DIR --modality-id video_cnn_resnet --no-idxs-id no_face_idxs --frame-rate $FRAME_RATE --dest-dir ./data/E-DAIC/data/
 
 # gaze pose aus
 python ./scripts/feature_extraction/edaic/prepare_pose_gaze_aus.py --src-root ./data/E-DAIC/original_data/ --modality-id video_pose_gaze_aus --dest-root $NO_CHUNKED_DIR
-python ./scripts/feature_extraction/edaic/split_into_chunks.py --source-dir $NO_CHUNKED_DIR --modality-id video_cnn_resnet --no-idxs-id no_face_idxs --dest-dir ./data/E-DAIC/data/
+python ./scripts/feature_extraction/edaic/split_into_chunks.py --source-dir $NO_CHUNKED_DIR --modality-id video_pose_gaze_aus --no-idxs-id no_face_idxs --frame-rate $FRAME_RATE --dest-dir ./data/E-DAIC/data/
 

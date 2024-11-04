@@ -7,7 +7,7 @@ from tqdm import tqdm
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="", formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     parser.add_argument("--src-root", type=str, default="./data/E-DAIC/data/")
-    parser.add_argument("--modality_id", type=str, default="video_pose_gaze_aus")
+    parser.add_argument("--modality-id", type=str, default="video_pose_gaze_aus")
     parser.add_argument("--dest-root", type=str, default="./data/E-DAIC/no-chunked/")
     args = parser.parse_args()
 
@@ -17,9 +17,9 @@ if __name__ == "__main__":
     dest_dir = os.path.join(args.dest_root, args.modality_id)
     os.makedirs(dest_dir, exist_ok = True)
 
-    sessionIDs = sorted( os.listdir(args.src_root) )
+    sessionIDs = sorted( [f for f in os.listdir(args.src_root) if not f.startswith('.')] )
     for sessionID in tqdm(sessionIDs):
-        feature_path = os.path.join(args.src_root, sessionID, feature_dir, sessionID+"_"+featureID+".csv")
+        feature_path = os.path.join(args.src_root, sessionID, feature_dir, sessionID.replace('_P', '')+"_"+featureID+".csv")
         df = pd.read_csv(feature_path)
 
         seq = df.iloc[:, 4:].to_numpy()

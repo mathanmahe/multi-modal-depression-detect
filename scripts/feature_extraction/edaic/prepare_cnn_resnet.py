@@ -18,9 +18,9 @@ if __name__ == "__main__":
     dest_dir = os.path.join(args.dest_root, args.modality_id)
     os.makedirs(dest_dir, exist_ok = True)
 
-    sessionIDs = sorted( os.listdir(args.src_root) )
+    sessionIDs = sorted( [f for f in os.listdir(args.src_root) if not f.startswith('.')] )
     for sessionID in tqdm(sessionIDs):
-        feature_path = os.path.join(args.src_root, sessionID, feature_dir, sessionID+"_"+featureID+".mat")
+        feature_path = os.path.join(args.src_root, sessionID, feature_dir, sessionID.replace('_P', '')+"_"+featureID+".mat")
         data = scipy.io.loadmat(feature_path)
 
         seq = data["feature"]
