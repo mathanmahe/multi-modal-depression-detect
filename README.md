@@ -107,7 +107,8 @@ conda deactivate
 ```
 
 #### E-DAIC (Alex's Edits)
-- To pre-process the DAIC-WOZ features:
+- To pre-process the E-DAIC features:
+- First, create a folder named "backup" here: data/E-DAIC/backup. Add all of the compressed *.tar.gz E-DAIC files here. Then,
 ```
 (Run the landmarks create command from D-Vlog)
 conda activate landmarks
