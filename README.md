@@ -106,11 +106,14 @@ bash ./scripts/feature_extraction/extract-daicwoz-features.sh
 conda deactivate
 ```
 
-#### E-DAIC
+#### E-DAIC (Alex's Edits)
 - To pre-process the DAIC-WOZ features:
-
 ```
+(Run the landmarks create command from D-Vlog)
 conda activate landmarks
+```
+- Create the following folders in data/E-DAIC: /backup/, /original_data/, /no-chunked/, /data/
+```
 bash ./scripts/feature_extraction/extract-edaic-features.sh
 conda deactivate
 ```
