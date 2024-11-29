@@ -41,82 +41,20 @@ We extract high-level non-verbal cues using **pretrained models**, process them 
 
 ### Extracting non-verbal modalities
 
-<details>
-<summary> Click here for detailed tutorial </summary>
-
-#### D-Vlog
-
-- To extract the audio embeddings:
-
+#### E-DAIC (Alex's Edits)
+- To pre-process the E-DAIC features:
+- First, create a folder named "backup" here: data/E-DAIC/backup. Add all of the compressed *.tar.gz E-DAIC files here. Then, in the backup folder, run
 ```
-conda create -y -n pase+ python=3.7
-conda activate pase+
-bash ./scripts/conda_envs/prepare_pase+_env.sh
-bash ./scripts/features
-scripts/feature_extraction/extract-dvlog-pase+-feats.sh
-conda deactivate pase+
+wget -nc https://dcapswoz.ict.usc.edu/wwwedaic/data/{299..720}_P.tar.gz
 ```
-
-- To extract face, body, and hand landmarks:
-
+- Then,
 ```
 conda create -y -n landmarks python=3.8
 conda activate landmarks
 bash scripts/conda_envs/prepare_landmarks_env.sh
-scripts/feature_extraction/extract-dvlog-landmarks.sh
-conda deactivate landmarks
-```
-
-- To extract face EmoNet embeddings:
-
-```
-conda create -y -n emonet python=3.8
-conda activate emonet
-bash ./scripts/conda_envs/prepare_emonet_env.sh
-bash ./scripts/feature_extraction/extract-dvlog-emonet-feats.sh
-conda deactivate emonet
-```
-
-- To extract gaze tracking:
-
-```
-conda create -y -n mpiigaze python=3.8
-conda activate mpiigaze
-bash ./scripts/conda_envs/prepare_mpiigaze_env.sh
-bash ./scripts/feature_extraction/extract-dvlog-gaze-feats.sh
-conda deactivate mpiigaze
-```
-
-- To extract blinking features:
-
-```
-conda create -y -n instblink python=3.7
-conda activate instblink
-bash ./scripts/conda_envs/prepare_instblink_env.sh
-bash ./scripts/feature_extraction/extract-dvlog-blinking-feats.sh
-conda deactivate instblink
-```
-#### DAIC-WOZ
-
-- To pre-process the DAIC-WOZ features:
-
-```
-conda activate landmarks
-bash ./scripts/feature_extraction/extract-daicwoz-features.sh
-conda deactivate
-```
-
-#### E-DAIC (Alex's Edits)
-- To pre-process the E-DAIC features:
-- First, create a folder named "backup" here: data/E-DAIC/backup. Add all of the compressed *.tar.gz E-DAIC files here. Then,
-```
-(Run the landmarks create command from D-Vlog)
-conda activate landmarks
 bash ./scripts/feature_extraction/extract-edaic-features.sh
 conda deactivate
 ```
-
-</details>
 
 ### Implementation Detail
 
