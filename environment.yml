@@ -1,0 +1,21 @@
+name: dl-project
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.8
+  - pip
+  - pip:
+    - numpy
+    - regex
+    - seqeval
+    - torch
+    - tqdm
+    - transformers
+    - torchvision
+    - torchaudio
+    - pandas
+    - scikit-learn
+    - matplotlib
+    - seaborn
+    - wget
